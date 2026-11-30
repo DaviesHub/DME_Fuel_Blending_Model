@@ -1,12 +1,12 @@
 function p = static_parameters()
 % STATIC_PARAMETERS
-% Parameters for static methanol-ethanol mixing
+% Static methanol-ethanol mixing in a rectangular tank.
 % All parameters are expressed in SI units.
 
 %% Tank geometry
 p.V_tank = 1.0;           % Tank volume [m^3]
-p.H = 1.0;                % Liquid height [m] - assumed
-p.A = p.V_tank / p.H;     % Cross-sectional area [m^2]
+p.H = 0.21;               % Liquid height [m]
+p.A = p.V_tank / p.H;     % Horizontal area [m^2]
 
 %% Initial fuel composition
 p.phi_M = 0.25;           % Methanol volume fraction
@@ -14,6 +14,10 @@ p.phi_E = 1 - p.phi_M;    % Ethanol volume fraction
 
 p.V_M = p.phi_M * p.V_tank;
 p.V_E = p.phi_E * p.V_tank;
+
+%% Initial layer thicknesses
+p.h_M = p.V_M / p.A;      % Methanol layer [m]
+p.h_E = p.V_E / p.A;      % Ethanol layer [m]
 
 %% Physical properties
 p.T = 293.15;             % Temperature [K]
@@ -36,7 +40,7 @@ p.z = ((1:p.N)' - 0.5) * p.dz;
 p.layering = 'methanol_top';
 
 %% Simulation parameters
-p.t_end = 10 * 365 * 24 * 3600; % Simulation duration [s]
+p.t_end = 180 * 24 * 3600; % Simulation duration [s]
 p.homogeneity_target = 0.95;
 
 end

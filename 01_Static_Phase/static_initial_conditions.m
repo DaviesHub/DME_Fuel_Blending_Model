@@ -7,12 +7,12 @@ switch p.layering
 
     case 'methanol_top'
 
-        z_interface = p.phi_E * p.H;
+        z_interface = p.h_E;
         w0(p.z >= z_interface) = 1;
 
     case 'methanol_bottom'
 
-        z_interface = p.phi_M * p.H;
+        z_interface = p.h_M;
         w0(p.z < z_interface) = 1;
 
     otherwise
