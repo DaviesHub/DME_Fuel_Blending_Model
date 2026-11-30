@@ -1,4 +1,3 @@
-
 function w0 = static_initial_conditions(p)
 % Initial methanol concentration distribution
 

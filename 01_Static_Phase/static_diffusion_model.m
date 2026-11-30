@@ -1,4 +1,3 @@
-
 function dwdt = static_diffusion_model(~, w, p)
 % Governing equations for 1D molecular diffusion
 
