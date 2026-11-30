@@ -1,24 +1,34 @@
-function w0 = static_initial_conditions(p)
-% Initial methanol concentration distribution
+function w0 = static_initial_conditions(p, configuration)
 
-w0 = zeros(p.N, 1);
+    % Default configuration
+    if nargin < 2
+        configuration = 'methanol_top';
+    end
 
-switch p.layering
+    z = p.z(:);
 
-    case 'methanol_top'
+    % Methanol and ethanol layer heights
+    h_M = 0.25 * p.H;
+    h_E = 0.75 * p.H;
 
-        z_interface = p.h_E;
-        w0(p.z >= z_interface) = 1;
+    w0 = zeros(size(z));
 
-    case 'methanol_bottom'
+    switch configuration
 
-        z_interface = p.h_M;
-        w0(p.z < z_interface) = 1;
+        case 'methanol_top'
 
-    otherwise
+            % Ethanol below, methanol above
+            w0(z >= h_E) = 1;
 
-        error('Invalid initial layering configuration.');
+        case 'methanol_bottom'
 
-end
+            % Methanol below, ethanol above
+            w0(z < h_M) = 1;
+
+        otherwise
+
+            error('Unknown layer configuration.');
+
+    end
 
 end
