@@ -40,26 +40,24 @@ p.z = ((1:p.N)' - 0.5) * p.dz;
 p.layering = 'methanol_top';
 
 %% Simulation parameters
-p.t_end = 180 * 24 * 3600; % Simulation duration [s]
+p.tau = p.H^2 / (pi^2 * p.D);
+p.tend = 6 * p.tau;
 p.homogeneity_target = 0.95;
 
 %% Thermal properties
-
-p.rho = 790;           % kg/m^3
-p.cp = 2450;           % J/(kg K)
-p.k = 0.18;            % W/(m K)
+p.rho = 790;           % [kg/m^3]
+p.c_p = 2450;          % [J/(kg·K)]
+p.k = 0.18;            % [W/(m·K)]
 
 % Thermal diffusivity
-p.alpha = p.k/(p.rho*p.cp);
+p.alpha = p.k / (p.rho * p.c_p);  % [m^2/s]
 
 %% Temperature-dependent diffusion
-
-p.D_ref = 1.5e-9;      % m^2/s
-p.T_ref = 293.15;      % K (20 deg C)
-
-p.R = 8.314;           % J/(mol K)
+p.D_ref = 1.5e-9;        % [m^2/s]
+p.T_ref = 293.15;        % [K (20 deg C)]
+p.R = 8.314;             % [J/(mol·K)]
 
 % Assumed activation energy for sensitivity study
-p.E_D = 15000;         % J/mol
+p.E_D = 15000;            % [J/mol]
 
 end
