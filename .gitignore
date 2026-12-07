@@ -1,0 +1,22 @@
+# MATLAB temporary files
+*.asv
+*.m~
+*.autosave
+*.mex*
+
+# Simulink generated files
+slprj/
+*.slxc
+*.slx.autosave
+*.mdl.autosave
+*_ert_rtw/
+*_grt_rtw/
+*_rtw/
+
+# Generated simulation results
+Results/*
+!Results/.gitkeep
+
+# Operating system files
+.DS_Store
+Thumbs.db
