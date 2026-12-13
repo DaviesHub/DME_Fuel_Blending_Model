@@ -8,10 +8,12 @@ function w0 = static_initial_conditions(p, configuration)
     z = p.z(:);
 
     % Methanol and ethanol layer heights
-    h_M = 0.25 * p.H;
-    h_E = 0.75 * p.H;
+    h_M = p.h_M;
+    h_E = p.h_E;
 
+    % Initialize concentation vector
     w0 = zeros(size(z));
+
     tol = 1e-10;
 
     switch configuration
@@ -19,14 +21,14 @@ function w0 = static_initial_conditions(p, configuration)
         case 'methanol bottom'
 
             % Methanol below, ethanol above
-            w0(z < h_M - tol) = 1;
-            w0(abs(p.z - h_M) <= tol) = 0.5;
+            w0(z < h_M) = 1;
+            w0(abs(z - h_M) <= tol) = 0.5;
 
         case 'methanol top'
 
             % Ethanol below, methanol above
-            w0(z >= h_E + tol) = 1;
-            w0(abs(p.z - h_E) <= tol) = 0.5;
+            w0(z >= h_E) = 1;
+            w0(abs(z - h_E) <= tol) = 0.5;
 
         otherwise
 

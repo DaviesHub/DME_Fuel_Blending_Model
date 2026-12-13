@@ -21,8 +21,8 @@ function p = static_parameters()
 
     %% Physical properties
     p.T = 293.15;             % Temperature [K]
-    p.rho_M = 792;            % Methanol density [kg/m^3]
-    p.rho_E = 789;            % Ethanol density [kg/m^3]
+    p.rho_M = 792;            % Methanol density at 20 deg C [kg/m^3]
+    p.rho_E = 789;            % Ethanol density at 20 deg C [kg/m^3]
     p.D = 1.5e-9;            % Molecular diffusivity [m^2/s]
     p.nu = 1.0e-6;           % Kinematic viscosity [m^2/s]
     p.g = 9.81;              % Gravitational acceleration [m/s^2]
@@ -51,6 +51,10 @@ function p = static_parameters()
 
     % Thermal diffusivity
     p.alpha = p.k / (p.rho * p.c_p);  % [m^2/s]
+
+    %% Natural convection parameters
+    p.C_m = 0.1;           % dimensionless mixing coefficient
+    p.l_m = 0.1 * p.H;     % characteristic mixing length [m]
 
     %% Temperature-dependent diffusion
     p.D_ref = 1.5e-9;        % [m^2/s]
