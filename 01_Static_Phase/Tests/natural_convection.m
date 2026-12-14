@@ -16,7 +16,7 @@ w0_bottom = static_initial_conditions(p, 'methanol bottom');
 
 %% Diffiusion-only parameter structure
 p_diff = p;
-p_diff.C_m = 0;  % Zero convection coefficient for diffusion-only case
+p_diff.C_m = 0;
 
 %% Solver settings
 
