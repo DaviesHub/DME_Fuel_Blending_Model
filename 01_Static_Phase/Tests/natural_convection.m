@@ -18,8 +18,11 @@ w0_bottom = static_initial_conditions(p, 'methanol bottom');
 p_diff = p;
 p_diff.C_m = 0;
 
-%% Solver settings
+%% Simulation time
+t_end = 180 * 24 * 3600;
+tspan = [0; logspace(0, log10(t_end), 1000)'];
 
+%% Solver settings
 options = odeset('RelTol', 1e-6, ...
                  'AbsTol', 1e-8);
 
